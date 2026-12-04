@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PerpCast — Solana Perps &amp; Prediction Markets Terminal</title>
+<meta name="description" content="One terminal for Solana perpetuals and prediction markets: leveraged perps, AMM-priced YES/NO markets, one paper USDC balance. Simulated demo.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">◈</span>
+    <div>
+      <h1>PerpCast</h1>
+      <p class="tagline">Perps + prediction markets on Solana — one terminal, one balance</p>
+    </div>
+  </div>
+  <div class="balance-box">
+    <span class="label">Paper balance</span>
+    <span class="balance" id="balance">$10,000.00</span>
+    <span class="label small">USDC · simulated</span>
+    <button id="resetBtn" title="Reset the demo">Reset demo</button>
+  </div>
+</header>
+
+<div class="sim-banner">
+  ⚠ SIMULATED DEMO — paper trading only. Prices are generated locally, orders never
+  touch a chain, and no real funds move. Built for the Solana Perps &amp; Prediction
+  Markets Hackathon (Dec 2026). See README for what is simulated vs. what the
+  on-chain design would be.
+</div>
+
+<nav class="ticker" id="ticker"></nav>
+
+<main>
+  <section class="card chart-card">
+    <div class="card-head">
+      <h2 id="chartTitle">SOL-PERP · live chart</h2>
+      <div class="asset-tabs" id="assetTabs"></div>
+    </div>
+    <canvas id="chart" width="900" height="260"></canvas>
+    <div class="chart-stats" id="chartStats"></div>
+  </section>
+
+  <section class="card">
+    <h2>Perpetuals — open a position</h2>
+    <form id="perpForm" class="perp-form">
+      <label>Market
+        <select id="perpAsset"></select>
+      </label>
+      <div class="side-toggle">
+        <button type="button" id="longBtn" class="side-btn long active">LONG ▲</button>
+        <button type="button" id="shortBtn" class="side-btn short">SHORT ▼</button>
+      </div>
+      <label>Size (USD)
+        <input type="number" id="perpSize" min="10" max="100000" step="10" value="1000">
+      </label>
+      <label>Leverage <span id="levLabel">10×</span>
+        <input type="range" id="perpLev" min="1" max="50" step="1" value="10">
+      </label>
+      <div class="order-summary" id="orderSummary"></div>
+      <button type="submit" class="cta" id="openPosBtn">Open LONG · SOL-PERP</button>
+    </form>
+    <p class="hint">Margin = size ÷ leverage · Liquidation ≈ entry ∓ entry ÷ leverage (before fees).
+      Maintenance margin 0.5% and a 0.04% taker fee are applied, exactly as the
+      on-chain risk engine spec in the README describes.</p>
+  </section>
+
+  <section class="card wide">
+    <h2>Open positions <span class="count" id="posCount">0</span></h2>
+    <table id="posTable">
+      <thead><tr><th>Market</th><th>Side</th><th>Size</th><th>Entry</th><th>Mark</th>
+      <th>Liq. price</th><th>Unrealised PnL</th><th>ROE</th><th></th></tr></thead>
+      <tbody id="posBody"><tr class="empty"><td colspan="9">No open positions — open your first perp above.</td></tr></tbody>
+    </table>
+  </section>
+
+  <section class="card wide">
+    <div class="card-head">
+      <h2>Prediction markets</h2>
+      <span class="muted">Prices move with every trade — constant-product AMM curve, like the
+      pm-AMM design. Buy YES or NO, hold to resolution.</span>
+    </div>
+    <div class="markets" id="markets"></div>
+  </section>
+
+  <section class="card wide">
+    <h2>My prediction shares <span class="count" id="shareCount">0</span></h2>
+    <table>
+      <thead><tr><th>Market</th><th>Outcome</th><th>Shares</th><th>Avg price</th>
+      <th>Current price</th><th>Value</th><th>PnL</th><th></th></tr></thead>
+      <tbody id="shareBody"><tr class="empty"><td colspan="8">No shares yet — buy YES or NO on a market above.</td></tr></tbody>
+    </table>
+    <p class="hint">Markets resolve at their stated time. "Resolve now" settles a market
+      immediately at its reference price so you can see settlement end-to-end.
+      Winning shares pay $1.00 each; losing shares pay $0.</p>
+  </section>
+
+  <section class="card wide">
+    <h2>Activity</h2>
+    <ol id="log" class="log"></ol>
+  </section>
+
+  <section class="card wide about">
+    <h2>Why this belongs on Solana</h2>
+    <p>Perps and prediction markets both need the same thing: cheap, fast settlement
+      so a $10 trade is worth making. On Solana a perp fill or a YES-share buy can
+      settle in ~400&nbsp;ms for fractions of a cent — the same trade on a slow,
+      expensive chain costs more in fees than the position is worth. PerpCast puts
+      both products behind one margin account: one USDC balance, shared collateral,
+      perps for directional leverage and prediction markets for event exposure.
+      The on-chain design (programs, oracle, liquidation keeper) is specified in
+      the README; this demo runs the identical math off-chain so the product can
+      be used and judged end-to-end today.</p>
+    <p class="muted">Built 2026-12-04 during the Solana Perps &amp; Prediction Markets Hackathon.
+      Paper balance resets any time. Nothing here is financial advice.</p>
+  </section>
+</main>
+
+<footer>PerpCast · simulated demo for the Solana Perps &amp; Prediction Markets Hackathon ·
+  <a href="README.md">README</a> · <a href="VERIFY.md">Hackathon verification notes</a></footer>
+
+<script src="app.js"></script>
+</body>
+</html>
