@@ -68,7 +68,7 @@ real funds or touches a chain.
 
 - GitHub repo: `kjgbc/perpcast` (see SESSION.md for push status)
 - Live demo: serve `index.html` from any static host
-- Prize payout (company wallet for this entry):
+- Prize payout wallet (company wallet for this entry):
   `CAkUtiNjF7ER7zKc27xmTLqx1L3LKfB1MsRQvnhLDtnG` (Solana).
   Note: the hackathon page does not state the payout currency/rail —
   winners are contacted through the site about payout (see VERIFY.md).
